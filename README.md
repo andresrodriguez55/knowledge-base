@@ -1,5 +1,7 @@
 # Knowledge Copilot - Enterprise RAG Assistant (Alpha)
 
+![chat](doc-media/demo/chat.gif)
+
 Knowledge Copilot is a **Retrieval-Augmented Generation (RAG)** application with multi tenant isolation based on 
 LDAP for companies. 
 It allows organizations to interact with their private document libraries securely, 
