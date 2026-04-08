@@ -7,6 +7,13 @@ providing accurate answers with transparent quality scoring, source citations an
 
 > **Status: Alpha Release**. This project is in active development.
 
+|                                       |  |  | |
+|---------------------------------------|--|---|--|
+| ![](doc-media/demo/astercloud-1.png)  | ![](doc-media/demo/astercloud-2.png) | ![](doc-media/demo/astercloud-3.png) |
+| ![](doc-media/demo/astercloud-4.png)  |  ![](doc-media/demo/astercloud-5.png)     | ![](doc-media/demo/astercloud-6.png) |
+ 
+
+
 ![Knowledge Copilot Overview](doc-media/demo/demo.gif)
 
 ## 🚀 Key Features
