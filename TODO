@@ -1,0 +1,9 @@
+- pdf / docx page by page streaming, txt md by directly streaming
+- tool calling - reports and relevant file extractor and download generator
+- rate limiting + as a feature - by groups, by people, etc
+- approve mechanism of docs?
+- refactoring phases of the whole codebase
+- integration tests
+- refactor ldap
+- jwt session management mechanisms
+- executors tune

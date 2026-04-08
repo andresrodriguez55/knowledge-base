@@ -1,0 +1,76 @@
+services:
+  frontend:
+    build:
+      context: ../../client/
+      dockerfile: Dockerfile
+      args:
+        VITE_BACKEND_URL: http://backend:8080
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    profiles: [frontend]
+
+  backend:
+    build:
+      context: ../../
+      dockerfile: src/main/resources/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - reranker
+      - zookeeper
+      - redis
+      - elasticsearch
+      - main-database
+      - ldap-mock
+      - nginx
+    restart: always
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_USERNAME: default
+      SPRING_DATA_REDIS_PASSWORD:
+
+      INTEGRATION_RERANK_BASE_URL: http://reranker:8000
+      INTEGRATION_RERANK_TOP_N: 3
+      INTEGRATION_RERANK_RETURN_DOCUMENTS: true
+      INTEGRATION_RERANK_NORMALIZE: false
+
+      SPRING_AI_OLLAMA_BASE_URL: http://nginx:11434
+
+      SPRING_DATASOURCE_URL: jdbc:postgresql://main-database:5432/knowledge-copilot
+      SPRING_ELASTICSEARCH_URIS: http://elasticsearch:9200
+
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+
+      LDAP_URL: ldap://ldap-mock:389/dc=andres,dc=com
+      STORAGE_URL: http://s3:8333
+      MANAGEMENT_TRACING_EXPORT_ZIPKIN_ENDPOINT: http://zipkin:9411/api/v2/spans
+    profiles: [backend]
+
+  reranker:
+    build:
+      context: ../../reranker
+      dockerfile: Dockerfile
+    container_name: reranker-service
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: reranker-service
+      APP_VERSION: 1.0.0
+      PORT: 8000
+      RERANK_MODEL_NAME: BAAI/bge-reranker-base
+      RERANK_DEVICE: cpu
+      MAX_BATCH_SIZE: 16
+      MAX_DOCUMENTS_PER_REQUEST: 50
+      MAX_QUERY_LENGTH: 2000
+      MAX_DOCUMENT_LENGTH: 12000
+      LOG_LEVEL: INFO
+      PRELOAD_MODEL: "true"
+    restart: unless-stopped
+    volumes:
+      - huggingface-cache:/root/.cache/huggingface
+
+volumes:
+  huggingface-cache:

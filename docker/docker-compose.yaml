@@ -1,0 +1,9 @@
+include:
+  - path: ollama/docker-compose-ollama.yaml
+  - path: file-storage/docker-compose-file-storage.yaml
+  - path: tracing/docker-compose-tracing.yaml
+  - path: ldap/docker-compose-ldap.yaml
+  - path: broker/docker-compose-broker.yaml
+  - path: cache/docker-compose-cache.yaml
+  - path: database/docker-compose-database.yaml
+  - path: application/docker-compose-reranker.yaml

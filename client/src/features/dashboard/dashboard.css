@@ -1,0 +1,21 @@
+.dashboard-shell { height: 100vh; display: flex; background: var(--bg-color); overflow: hidden; }
+.dashboard-sidebar { width: 280px; background: rgba(22, 27, 34, 0.7); border-right: 1px solid var(--panel-border); display: flex; flex-direction: column; padding: 24px 16px; z-index: 10; }
+.dashboard-sidebar__brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 32px; }
+.dashboard-sidebar__brand h1 { font-size: 1.25rem; font-weight: 600; margin: 0; color: var(--text-primary); }
+.dashboard-sidebar__brand-icon { padding: 8px; background: var(--accent-color); border-radius: 10px; display: flex; }
+.dashboard-sidebar__nav { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.dashboard-sidebar__tab { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; border: none; cursor: pointer; text-align: left; background: transparent; color: var(--text-primary); transition: all 0.2s; }
+.dashboard-sidebar__tab--active { background: rgba(88, 166, 255, 0.15); color: var(--accent-color); font-weight: 600; }
+.dashboard-sidebar__footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--panel-border); }
+.dashboard-sidebar__logout { width: 100%; background: transparent; border: none; color: var(--text-secondary); padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.2s; }
+.dashboard-sidebar__logout:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.dashboard-main { flex: 1; padding: 32px 48px; overflow-y: auto; position: relative; }
+.dashboard-view { display: flex; flex-direction: column; height: 100%; margin: 0 auto; }
+.dashboard-view--chat { max-width: 1000px; }
+.dashboard-view--library { max-width: 1200px; }
+.dashboard-view__header { margin-bottom: 24px; }
+.dashboard-view__header h2 { font-size: 1.75rem; font-weight: 700; margin: 0 0 8px; }
+.dashboard-view__header p { color: var(--text-secondary); margin: 0; }
+.dashboard-library-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; height: 100%; }
+.dashboard-library-list { display: flex; flex-direction: column; height: 100%; }
+.dashboard-view__header--spacer { opacity: 0; }

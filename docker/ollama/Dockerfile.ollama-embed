@@ -1,0 +1,7 @@
+FROM ollama/ollama:latest
+
+# Start ollama in background, pull models, then stop
+RUN ollama serve & \
+    sleep 5 && \
+    ollama pull bge-m3 && \
+    pkill ollama

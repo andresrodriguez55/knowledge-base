@@ -1,0 +1,10 @@
+services:
+  ldap-mock:
+    image: thoteam/slapd-server-mock:latest
+    ports:
+      - "389:389"
+      - "636:636"
+    environment:
+      LDAP_ORGANISATION: Andres Inc
+      LDAP_DOMAIN: andres.com
+      LDAP_SECRET: admin

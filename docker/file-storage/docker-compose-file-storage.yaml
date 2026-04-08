@@ -1,0 +1,44 @@
+services:
+  master:
+    image: chrislusf/seaweedfs:latest
+    command: "master"
+    ports:
+      - "9333:9333"
+    volumes:
+      - master_data:/data
+
+  volume:
+    image: chrislusf/seaweedfs:latest
+    command: "volume -mserver=master:9333 -dir=/data -max=0"
+    depends_on:
+      - master
+    ports:
+      - "8081:8080"
+    volumes:
+      - volume_data:/data
+
+  filer:
+    image: chrislusf/seaweedfs:latest
+    command: "filer -master=master:9333"
+    depends_on:
+      - master
+      - volume
+    ports:
+      - "8888:8888"
+    volumes:
+      - filer_data:/data
+
+  s3:
+    image: chrislusf/seaweedfs:latest
+    command: "s3 -filer=filer:8888 -port=8333 -config=/etc/seaweedfs/s3.json"
+    depends_on:
+      - filer
+    volumes:
+      - ./s3.json:/etc/seaweedfs/s3.json
+    ports:
+      - "8333:8333"
+
+volumes:
+  master_data:
+  volume_data:
+  filer_data:
