@@ -2,7 +2,8 @@ import axios from 'axios';
 import { APP_ROUTES } from '../shared/constants/routes';
 import { tokenStorage } from '../shared/lib/auth/tokenStorage';
 
-const API_BASE_URL = '/api/v1';
+const base = import.meta.env.VITE_BACKEND_URL || '';
+export const API_BASE_URL = `${base}/api/v1`;
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,

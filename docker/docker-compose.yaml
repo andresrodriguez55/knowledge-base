@@ -6,4 +6,4 @@ include:
   - path: broker/docker-compose-broker.yaml
   - path: cache/docker-compose-cache.yaml
   - path: database/docker-compose-database.yaml
-  - path: application/docker-compose-reranker.yaml
+  - path: application/docker-compose-application.yaml
