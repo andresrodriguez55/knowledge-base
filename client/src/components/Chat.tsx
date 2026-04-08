@@ -1,7 +1,14 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, ServerCrash, User, Loader2, Plus, MessageSquare, Trash2, X, FileText, Download } from 'lucide-react';
-import { conversationService, fileChunkService, documentService, refreshTokens, type GetConversationResponseDto } from '../services/api';
+import {
+  conversationService,
+  fileChunkService,
+  documentService,
+  refreshTokens,
+  type GetConversationResponseDto,
+  API_BASE_URL
+} from '../services/api';
 import { tokenStorage } from '../shared/lib/auth/tokenStorage';
 import { TracePanel } from '../features/chat/components/TracePanel';
 import type { CachedConversationTrace, Message } from '../features/chat/types/chat';
@@ -298,7 +305,7 @@ const Chat: React.FC = () => {
       const performStreamRequest = async (tokenToUse: string | null): Promise<Response> => {
         const controller = new AbortController();
         streamAbortControllerRef.current = controller;
-        return fetch('/api/v1/queries/stream', {
+        return fetch(`${API_BASE_URL}/queries/stream`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
